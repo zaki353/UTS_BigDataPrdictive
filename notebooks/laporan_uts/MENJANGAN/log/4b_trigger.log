@@ -1,0 +1,32 @@
+   trigger  batch  input_baris  inputRowsPerSecond  processedRowsPerSecond  durasi_batch_ms  lag_event_max_dtk
+10 seconds      1          248                39.8                    67.7             3665              3.341
+10 seconds      3          306                30.6                    90.3             3388              8.000
+10 seconds      4          300                30.0                    80.4             3731              8.001
+10 seconds      5          292                29.2                    93.3             3130              8.001
+10 seconds      6          274                27.4                    89.7             3056              8.001
+10 seconds      7          261                26.1                    78.1             3340              8.000
+10 seconds      8          259                25.9                    85.5             3031              8.001
+10 seconds      9          277                27.7                    89.3             3102              8.001
+10 seconds     10          319                31.9                   116.4             2741              7.002
+10 seconds     11          308                30.8                    80.4             3831              7.008
+10 seconds     12          261                26.1                    82.9             3147              7.001
+10 seconds     13          272                27.2                    69.4             3917              7.001
+10 seconds     14          346                34.6                   119.4             2897              7.000
+10 seconds     15          377                37.7                   117.6             3207              7.001
+30 seconds      1          605                28.3                   196.2             3084              6.009
+30 seconds      2          798                26.6                   261.4             3053              5.001
+30 seconds      3          831                27.7                   271.7             3059              5.001
+30 seconds      4          827                27.6                   256.8             3220              4.000
+30 seconds      5          909                30.3                   311.5             2918              4.002
+30 seconds      6          876                29.2                   271.4             3228              4.000
+30 seconds      7          923                30.8                   181.7             5079              3.013
+30 seconds      8          951                31.7                   326.6             2912              2.007
+
+Ringkasan (rata-rata per batch berisi data):
+            batch  input_per_batch  inputRowsPerSecond  processedRowsPerSecond  durasi_batch_ms  perkiraan_latensi_dtk
+trigger                                                                                                               
+10 seconds     14            292.9                30.4                    90.0           3298.8                    8.3
+30 seconds      8            840.0                29.0                   259.7           3319.1                   18.3
+
+Batch berisi data pertama tiap uji dianggap pemanasan dan tidak dihitung.
+perkiraan_latensi = rata-rata waktu tunggu sampai trigger (interval/2) + durasi batch.

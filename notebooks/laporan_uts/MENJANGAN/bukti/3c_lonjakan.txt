@@ -1,0 +1,30 @@
+Pasangan (halaman, jendela 5 menit): 1,315,340 | maksimum 149 edit
+Persentil jumlah edit: p50=1, p90=1, p95=2, p99=4, p99.9=18
+k = p99 = 4: 18,870 pasangan (1.43%). k = p99.9 = 18: 1,467 pasangan (0.11%).
+=> k = 4. Halaman dengan >= k edit dalam satu jendela 5 menit:
+        wiki      title            mulai akhir  n_edit  n_editor  n_edit_bot               dugaan
+wikidatawiki Q141061772 2026-11-22 13:40 13:45     149         1           0 satu editor beruntun
+wikidatawiki  Q61611066 2026-11-22 07:20 07:25     146         1           0 satu editor beruntun
+wikidatawiki Q140572162 2026-11-22 15:15 15:20     128         1           0 satu editor beruntun
+wikidatawiki Q112778974 2026-11-22 07:35 07:40     127         1           0 satu editor beruntun
+wikidatawiki Q127859533 2026-11-22 09:55 10:00     119         1           0 satu editor beruntun
+wikidatawiki Q141342079 2026-11-22 08:55 09:00     118         1           0 satu editor beruntun
+wikidatawiki Q141061649 2026-11-22 13:30 13:35     110         1           0 satu editor beruntun
+wikidatawiki Q141342160 2026-11-22 09:15 09:20     106         1           0 satu editor beruntun
+wikidatawiki Q140704967 2026-11-22 16:20 16:25     103         1           0 satu editor beruntun
+wikidatawiki Q140524373 2026-11-22 11:25 11:30      98         1           0 satu editor beruntun
+wikidatawiki Q110039976 2026-11-21 04:55 05:00      98         1           0 satu editor beruntun
+wikidatawiki Q140524061 2026-11-22 10:40 10:45      98         1           0 satu editor beruntun
+wikidatawiki Q140705085 2026-11-22 16:30 16:35      95         1           0 satu editor beruntun
+wikidatawiki Q141341975 2026-11-22 08:30 08:35      95         1           0 satu editor beruntun
+wikidatawiki Q141341978 2026-11-22 08:30 08:35      92         1           0 satu editor beruntun
+wikidatawiki Q130063723 2026-11-22 10:00 10:05      90         1           0 satu editor beruntun
+wikidatawiki Q140572031 2026-11-22 15:00 15:05      90         1           0 satu editor beruntun
+wikidatawiki Q141341918 2026-11-22 08:15 08:20      90         1           0 satu editor beruntun
+wikidatawiki Q141341855 2026-11-22 07:55 08:00      87         1           0 satu editor beruntun
+wikidatawiki Q141341870 2026-11-22 08:00 08:05      85         1           0 satu editor beruntun
+wikidatawiki Q142242843 2026-11-22 16:05 16:10      85         1           0 satu editor beruntun
+wikidatawiki Q141341939 2026-11-22 08:20 08:25      85         1           0 satu editor beruntun
+wikidatawiki Q141342166 2026-11-22 09:15 09:20      84         1           0 satu editor beruntun
+wikidatawiki Q140524290 2026-11-22 11:10 11:15      83         1           0 satu editor beruntun
+wikidatawiki Q140572853 2026-11-22 16:00 16:05      83         1           0 satu editor beruntun

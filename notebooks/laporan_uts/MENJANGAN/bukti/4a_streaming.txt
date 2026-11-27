@@ -1,0 +1,17 @@
+Contoh progres query utama (lastProgress):
+ batch  input  input/dtk  proses/dtk  durasi_ms                watermark  state_rows  dibuang_watermark
+     0      0          0           0      13527 1970-01-01T00:00:00.000Z           0                  0
+     1      0          0           0          7 1970-01-01T00:00:00.000Z           0                  0
+     1      0          0           0         29 1970-01-01T00:00:00.000Z           0                  0
+     1      0          0           0         57 1970-01-01T00:00:00.000Z           0                  0
+     1      0          0           0          7 1970-01-01T00:00:00.000Z           0                  0
+
+Memory sink - 12 baris terbaru:
+Empty DataFrame
+Columns: [awal_jendela, wiki, n_edit, n_bot, proporsi_bot]
+Index: []
+
+Berkas hasil foreachBatch: 1 | baris unik (jendela, wiki): 0
+-
+
+Checkpoint: ['.metadata.crc', 'commits', 'metadata', 'offsets', 'sources', 'state']

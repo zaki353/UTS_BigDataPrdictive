@@ -1,0 +1,29 @@
+Consumer group: MENJANGAN-wiki-pengolah-65affd | Worker yang mengirim ledger: ['DESKTOP-GJ0SHB7-w1', 'DESKTOP-GJ0SHB7-w2', 'DESKTOP-GJ0SHB7-w3', 'DESKTOP-GJ0SHB7-w4']
+Lama consumer berhenti: 120 dtk (target 120 dtk); producer tetap mengirim selama itu
+
+1) Consumer melanjutkan dari offset terakhir yang di-commit:
+ partisi  committed_saat_berhenti  offset_pertama_setelah_lanjut  lanjut_tepat  menumpuk_selama_berhenti
+       0                   330917                         330917          True                       214
+       1                   277981                         277981          True                       250
+       2                   279904                         279904          True                       177
+       3                   281932                         281932          True                       200
+       4                   273875                         273875          True                       184
+       5                   271177                         271177          True                       197
+       6                   265678                         265678          True                       179
+       7                   284676                         284676          True                       219
+   Pesan yang menumpuk selama consumer berhenti: 1,620 (producer tidak terganggu = decoupling)
+
+2) Pesan hilang / ganda dalam rentang [offset awal, committed akhir):
+ partisi rentang_uji  pesan_seharusnya  diproses_total  hilang  ganda
+       0 [0, 331171)            331171          331171       0      0
+       1 [0, 278276)            278276          278276       0      0
+       2 [0, 280119)            280119          280119       0      0
+       3 [0, 282174)            282174          282174       0      0
+       4 [0, 274098)            274098          274098       0      0
+       5 [0, 271402)            271402          271402       0      0
+       6 [0, 265889)            265889          265889       0      0
+       7 [0, 284938)            284938          284938       0      0
+   TOTAL: seharusnya 2,268,067 | diproses 2,268,067 | hilang 0 | ganda 0
+   Commit gagal per Worker (mis. REBALANCE_IN_PROGRESS): {'DESKTOP-GJ0SHB7-w1': 0, 'DESKTOP-GJ0SHB7-w2': 0, 'DESKTOP-GJ0SHB7-w3': 0, 'DESKTOP-GJ0SHB7-w4': 0}
+
+3) Pemrosesan idempoten dengan kunci wiki+id: 2,268,067 kali diproses -> 2,268,067 event unik (dari 2,268,067 offset; selisih offset vs kunci = duplikat dari sumber/reconnect SSE).

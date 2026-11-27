@@ -1,0 +1,13 @@
+Ping lewat Kafka (perintah -> laporan):
+            worker  waktu_respon_ms (Master>Kafka>Worker>Kafka>Master, termasuk jeda polling)
+DESKTOP-GJ0SHB7-w1                                                                       18.9
+DESKTOP-GJ0SHB7-w2                                                                       18.3
+DESKTOP-GJ0SHB7-w3                                                                       17.5
+DESKTOP-GJ0SHB7-w4                                                                       28.2
+
+Versi di tiap PC (Master: 3.14.10 | pyspark 4.1.3 )
+            worker  python pyspark                         executable                                       java
+DESKTOP-GJ0SHB7-w1 3.14.10   4.1.3 C:\BigData\venv\Scripts\python.exe openjdk version "21.0.12.1" 2026-08-18 LTS
+DESKTOP-GJ0SHB7-w2 3.14.10   4.1.3 C:\BigData\venv\Scripts\python.exe openjdk version "21.0.12.1" 2026-08-18 LTS
+DESKTOP-GJ0SHB7-w3 3.14.10   4.1.3 C:\BigData\venv\Scripts\python.exe openjdk version "21.0.12.1" 2026-08-18 LTS
+DESKTOP-GJ0SHB7-w4 3.14.10   4.1.3 C:\BigData\venv\Scripts\python.exe openjdk version "21.0.12.1" 2026-08-18 LTS

@@ -1,0 +1,11 @@
+                            optimasi  waktu_terbaik_dtk  task_per_eksekusi  shuffle_read_kb
+            shuffle.partitions = 200              4.871                600            45230
+              shuffle.partitions = 8              2.015                 24            45230
+join SortMergeJoin (tanpa broadcast)             13.510                 24            48100
+              join BroadcastHashJoin             12.992                 16                0
+
+shuffle.partitions 200 -> 8: waktu 4.871 -> 2.015 dtk. 200 task kecil untuk agregasi ratusan baris = overhead penjadwalan; partisi ideal ~ jumlah core.
+Broadcast join: waktu 13.51 -> 12.992 dtk. Tabel referensi kecil dikirim ke tiap executor sehingga tabel besar tidak di-shuffle.
+
+Plan join tanpa broadcast: ['+- * SortMergeJoin Inner (10)', '(10) SortMergeJoin [codegen id : 5]']
+Plan join broadcast      : ['+- * BroadcastHashJoin Inner BuildRight (7)', '+- BroadcastExchange (6)', '(6) BroadcastExchange']

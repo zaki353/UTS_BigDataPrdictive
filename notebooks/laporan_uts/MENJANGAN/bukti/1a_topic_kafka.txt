@@ -1,0 +1,24 @@
+MENJANGAN-wiki-mentah        sudah ada
+MENJANGAN-perintah           sudah ada
+MENJANGAN-laporan            sudah ada
+
+MENJANGAN-wiki-mentah: 8 partisi | konfigurasi: {'compression.type': 'producer', 'min.insync.replicas': '1', 'cleanup.policy': 'delete', 'retention.ms': '259200000', 'max.message.bytes': '1048588'}
+                topik  partisi  leader replika isr
+MENJANGAN-wiki-mentah        0       1     [1] [1]
+MENJANGAN-wiki-mentah        1       1     [1] [1]
+MENJANGAN-wiki-mentah        2       1     [1] [1]
+MENJANGAN-wiki-mentah        3       1     [1] [1]
+MENJANGAN-wiki-mentah        4       1     [1] [1]
+MENJANGAN-wiki-mentah        5       1     [1] [1]
+MENJANGAN-wiki-mentah        6       1     [1] [1]
+MENJANGAN-wiki-mentah        7       1     [1] [1]
+
+MENJANGAN-perintah: 1 partisi | konfigurasi: {'compression.type': 'producer', 'min.insync.replicas': '1', 'cleanup.policy': 'delete', 'retention.ms': '604800000', 'max.message.bytes': '1048588'}
+             topik  partisi  leader replika isr
+MENJANGAN-perintah        0       1     [1] [1]
+
+MENJANGAN-laporan: 3 partisi | konfigurasi: {'compression.type': 'producer', 'min.insync.replicas': '1', 'cleanup.policy': 'delete', 'retention.ms': '604800000', 'max.message.bytes': '1048588'}
+            topik  partisi  leader replika isr
+MENJANGAN-laporan        0       1     [1] [1]
+MENJANGAN-laporan        1       1     [1] [1]
+MENJANGAN-laporan        2       1     [1] [1]

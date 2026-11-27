@@ -1,0 +1,93 @@
+{
+  "tim": "MENJANGAN",
+  "id_eksekusi": "40051a",
+  "mulai": "2026-11-23 02:08:52",
+  "spark": {
+    "versi": "4.1.3",
+    "executor": 1,
+    "konektor_kafka": true
+  },
+  "3b": {
+    "i_top_wiki_per_menit": 5880,
+    "ii_rasio_bot_vs_manusia": 455
+  },
+  "3c": {
+    "p99": 4,
+    "k": 4,
+    "jumlah_lonjakan": 25
+  },
+  "3d": [
+    {
+      "optimasi": "shuffle.partitions = 200",
+      "waktu_terbaik_dtk": 9.711,
+      "task_per_eksekusi": 0,
+      "shuffle_read_kb": 0.0
+    },
+    {
+      "optimasi": "shuffle.partitions = 8",
+      "waktu_terbaik_dtk": 0.553,
+      "task_per_eksekusi": 0,
+      "shuffle_read_kb": 0.0
+    },
+    {
+      "optimasi": "join SortMergeJoin (tanpa broadcast)",
+      "waktu_terbaik_dtk": 15.545,
+      "task_per_eksekusi": 0,
+      "shuffle_read_kb": 0.0
+    },
+    {
+      "optimasi": "join BroadcastHashJoin",
+      "waktu_terbaik_dtk": 14.955,
+      "task_per_eksekusi": 0,
+      "shuffle_read_kb": 0.0
+    }
+  ],
+  "sebar_snapshot": {
+    "status": "lokal_ok",
+    "ukuran_mb": 983.81
+  },
+  "4b": [
+    {
+      "trigger": "10 seconds",
+      "batch": 15,
+      "input_per_batch": 328.2,
+      "inputRowsPerSecond": 34.8,
+      "processedRowsPerSecond": 104.9,
+      "durasi_batch_ms": 3224.3,
+      "perkiraan_latensi_dtk": 8.2
+    },
+    {
+      "trigger": "30 seconds",
+      "batch": 7,
+      "input_per_batch": 1022.9,
+      "inputRowsPerSecond": 34.1,
+      "processedRowsPerSecond": 349.8,
+      "durasi_batch_ms": 2931.9,
+      "perkiraan_latensi_dtk": 17.9
+    }
+  ],
+  "4c": {
+    "offset_lanjut_tepat": null,
+    "jendela_final": 742,
+    "jendela_beda": 47,
+    "total_edit_streaming": 13304,
+    "total_edit_batch": 13727
+  },
+  "4c_terlambat": {
+    "dibuang": 1,
+    "baris_uji": 2
+  },
+  "producer_akhir": {
+    "berjalan": false,
+    "menit": 114.09,
+    "koneksi": 6,
+    "diproduksi": 112419,
+    "terkirim": 112419,
+    "reconnect": 5,
+    "dibuang": 2,
+    "laju_rata": 16.42
+  },
+  "selesai": "2026-11-23 05:30:04",
+  "cek_md5": "lokal_ok",
+  "cek_executor": "lokal_ok"
+}

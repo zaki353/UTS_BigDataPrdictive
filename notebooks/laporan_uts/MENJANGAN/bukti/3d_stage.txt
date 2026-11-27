@@ -1,0 +1,2 @@
+Detail stage tidak tersedia dari REST API (mode lokal). Analisis plan dari bagian explain di atas.
+Penjelasan: HashAggregate partial -> Exchange (shuffle) -> HashAggregate final. Exchange kedua (rangepartitioning) muncul karena ORDER BY butuh pengurutan global. AQE menggabung partisi shuffle kecil bila aktif.

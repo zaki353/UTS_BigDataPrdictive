@@ -1,0 +1,19 @@
+🕒 Watermark saat uji: 2026-11-22T21:16:38.000Z
+📥 Event A (10 menit lalu, 04:08:30) dan Event B (45 detik lalu, 04:17:45) dikirim ke MENJANGAN-wiki-mentah.
+
+📊 Baris hasil streaming untuk wiki uji:
+       awal_jendela       akhir_jendela         wiki  n_edit  n_bot  proporsi_bot  id_batch
+2026-11-23 04:11:00 2026-11-23 04:12:00 ujiterlambat       1      0           0.0        61
+2026-11-23 04:17:00 2026-11-23 04:18:00 ujiterlambat       1      0           0.0        94
+
+🗑️ numRowsDroppedByWatermark bertambah: 1
+
+============================================================
+🧠 PENJELASAN KONSEP:
+• WATERMARK = event time maksimum yang sudah terlihat dikurangi toleransi (2 menit).
+• Baris dengan event time lebih tua dari watermark dianggap TERLAMBAT: dibuang dan state jendela lama dihapus.
+• Baris yang masih di dalam batas watermark tetap memperbarui jendelanya.
+
+• OFFSET = posisi baca di Kafka per partisi.
+• CHECKPOINT = log offset tiap batch + state store, sehingga restart melanjutkan tepat dari batch terakhir.
+• foreachBatch ditulis per batch_id sehingga pengulangan tidak menggandakan hasil (idempoten).

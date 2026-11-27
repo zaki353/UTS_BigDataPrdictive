@@ -1,0 +1,216 @@
+== Physical Plan ==
+AdaptiveSparkPlan (30)
++- Sort (29)
+   +- Exchange (28)
+      +- HashAggregate (27)
+         +- Exchange (26)
+            +- HashAggregate (25)
+               +- Project (24)
+                  +- Filter (23)
+                     +- InMemoryTableScan (1)
+                           +- InMemoryRelation (2)
+                                 +- AdaptiveSparkPlan (22)
+                                    +- == Final Plan ==
+                                       ResultQueryStage (13)
+                                       +- SortAggregate (12)
+                                          +- * Sort (11)
+                                             +- ShuffleQueryStage (10), Statistics(sizeInBytes=1447.2 MiB, rowCount=2.69E+6)
+                                                +- Exchange (9)
+                                                   +- SortAggregate (8)
+                                                      +- * Sort (7)
+                                                         +- * Project (6)
+                                                            +- Project (5)
+                                                               +- Filter (4)
+                                                                  +- * Scan KafkaRelation(strategy=Subscribe[MENJANGAN-wiki-mentah], start=EarliestOffsetRangeLimit, end=LatestOffsetRangeLimit)  (3)
+                                    +- == Initial Plan ==
+                                       SortAggregate (21)
+                                       +- Sort (20)
+                                          +- Exchange (19)
+                                             +- SortAggregate (18)
+                                                +- Sort (17)
+                                                   +- Project (16)
+                                                      +- Project (15)
+                                                         +- Filter (14)
+                                                            +- Scan KafkaRelation(strategy=Subscribe[MENJANGAN-wiki-mentah], start=EarliestOffsetRangeLimit, end=LatestOffsetRangeLimit)  (3)
+
+
+(1) InMemoryTableScan
+Output [3]: [bot#65, type#50, wiki#51]
+Arguments: [bot#65, type#50, wiki#51], [isnotnull(type#50), (type#50 = edit)]
+
+(2) InMemoryRelation
+Arguments: [id#49L, type#50, wiki#51, server_name#52, title#53, namespace#54, user#55, anon#56, bot#65, minor#58, timestamp#59L, length#60, comment#61, meta_id#62, waktu_edit#64, delta_byte#66L, kunci_unik#69], StorageLevel(disk, memory, deserialized, 1 replicas)
+
+(3) Scan KafkaRelation(strategy=Subscribe[MENJANGAN-wiki-mentah], start=EarliestOffsetRangeLimit, end=LatestOffsetRangeLimit)  [codegen id : 1]
+Output [7]: [key#39, value#40, topic#41, partition#42, offset#43L, timestamp#44, timestampType#45]
+ReadSchema: struct<key:binary,value:binary,topic:string,partition:int,offset:bigint,timestamp:timestamp,timestampType:int>
+
+(4) Filter
+Input [7]: [key#39, value#40, topic#41, partition#42, offset#43L, timestamp#44, timestampType#45]
+Condition : (CASE WHEN isnull(from_json(StructField(wiki,StringType,true), cast(value#40 as string), Some(Asia/Jakarta), false).wiki) THEN isnull(cast(value#40 as string)) ELSE true END AND atleastnnonnulls(4, from_json(StructField(wiki,StringType,true), cast(value#40 as string), Some(Asia/Jakarta), false).wiki, from_json(StructField(type,StringType,true), cast(value#40 as string), Some(Asia/Jakarta), false).type, from_json(StructField(title,StringType,true), cast(value#40 as string), Some(Asia/Jakarta), false).title, from_json(StructField(timestamp,LongType,true), cast(value#40 as string), Some(Asia/Jakarta), false).timestamp))
+
+(5) Project
+Output [1]: [from_json(StructField(id,LongType,true), StructField(type,StringType,true), StructField(wiki,StringType,true), StructField(server_name,StringType,true), StructField(title,StringType,true), StructField(namespace,IntegerType,true), StructField(user,StringType,true), StructField(anon,BooleanType,true), StructField(bot,BooleanType,true), StructField(minor,BooleanType,true), StructField(timestamp,LongType,true), StructField(length,StructType(StructField(old,LongType,true),StructField(new,LongType,true)),true), StructField(comment,StringType,true), StructField(meta_id,StringType,true), cast(value#40 as string), Some(Asia/Jakarta), false) AS e#47]
+Input [7]: [key#39, value#40, topic#41, partition#42, offset#43L, timestamp#44, timestampType#45]
+
+(6) Project [codegen id : 2]
+Output [17]: [e#47.id AS id#49L, e#47.type AS type#50, e#47.wiki AS wiki#51, e#47.server_name AS server_name#52, e#47.title AS title#53, e#47.namespace AS namespace#54, e#47.user AS user#55, e#47.anon AS anon#56, coalesce(e#47.bot, false) AS bot#65, e#47.minor AS minor#58, e#47.timestamp AS timestamp#59L, e#47.length AS length#60, e#47.comment AS comment#61, e#47.meta_id AS meta_id#62, timestamp_seconds(e#47.timestamp) AS waktu_edit#64, (e#47.length.new - coalesce(e#47.length.old, 0)) AS delta_byte#66L, concat_ws(:, e#47.wiki, coalesce(cast(e#47.id as string), concat(uuid:, e#47.meta_id))) AS kunci_unik#69]
+Input [1]: [e#47]
+
+(7) Sort [codegen id : 2]
+Input [17]: [id#49L, type#50, wiki#51, server_name#52, title#53, namespace#54, user#55, anon#56, bot#65, minor#58, timestamp#59L, length#60, comment#61, meta_id#62, waktu_edit#64, delta_byte#66L, kunci_unik#69]
+Arguments: [kunci_unik#69 ASC NULLS FIRST], false, 0
+
+(8) SortAggregate
+Input [17]: [id#49L, type#50, wiki#51, server_name#52, title#53, namespace#54, user#55, anon#56, bot#65, minor#58, timestamp#59L, length#60, comment#61, meta_id#62, waktu_edit#64, delta_byte#66L, kunci_unik#69]
+Keys [1]: [kunci_unik#69]
+Functions [16]: [partial_first(id#49L, false), partial_first(type#50, false), partial_first(wiki#51, false), partial_first(server_name#52, false), partial_first(title#53, false), partial_first(namespace#54, false), partial_first(user#55, false), partial_first(anon#56, false), partial_first(bot#65, false), partial_first(minor#58, false), partial_first(timestamp#59L, false), partial_first(length#60, false), partial_first(comment#61, false), partial_first(meta_id#62, false), partial_first(waktu_edit#64, false), partial_first(delta_byte#66L, false)]
+Aggregate Attributes [32]: [first#102L, valueSet#103, first#104, valueSet#105, first#106, valueSet#107, first#108, valueSet#109, first#110, valueSet#111, first#112, valueSet#113, first#114, valueSet#115, first#116, valueSet#117, first#118, valueSet#119, first#120, valueSet#121, first#122L, valueSet#123, first#124, valueSet#125, first#126, valueSet#127, first#128, valueSet#129, first#130, valueSet#131, first#132L, valueSet#133]
+Results [33]: [kunci_unik#69, first#134L, valueSet#135, first#136, valueSet#137, first#138, valueSet#139, first#140, valueSet#141, first#142, valueSet#143, first#144, valueSet#145, first#146, valueSet#147, first#148, valueSet#149, first#150, valueSet#151, first#152, valueSet#153, first#154L, valueSet#155, first#156, valueSet#157, first#158, valueSet#159, first#160, valueSet#161, first#162, valueSet#163, first#164L, valueSet#165]
+
+(9) Exchange
+Input [33]: [kunci_unik#69, first#134L, valueSet#135, first#136, valueSet#137, first#138, valueSet#139, first#140, valueSet#141, first#142, valueSet#143, first#144, valueSet#145, first#146, valueSet#147, first#148, valueSet#149, first#150, valueSet#151, first#152, valueSet#153, first#154L, valueSet#155, first#156, valueSet#157, first#158, valueSet#159, first#160, valueSet#161, first#162, valueSet#163, first#164L, valueSet#165]
+Arguments: hashpartitioning(kunci_unik#69, 8), ENSURE_REQUIREMENTS, [plan_id=92]
+
+(10) ShuffleQueryStage
+Output [33]: [kunci_unik#69, first#134L, valueSet#135, first#136, valueSet#137, first#138, valueSet#139, first#140, valueSet#141, first#142, valueSet#143, first#144, valueSet#145, first#146, valueSet#147, first#148, valueSet#149, first#150, valueSet#151, first#152, valueSet#153, first#154L, valueSet#155, first#156, valueSet#157, first#158, valueSet#159, first#160, valueSet#161, first#162, valueSet#163, first#164L, valueSet#165]
+Arguments: 0
+
+(11) Sort [codegen id : 3]
+Input [33]: [kunci_unik#69, first#134L, valueSet#135, first#136, valueSet#137, first#138, valueSet#139, first#140, valueSet#141, first#142, valueSet#143, first#144, valueSet#145, first#146, valueSet#147, first#148, valueSet#149, first#150, valueSet#151, first#152, valueSet#153, first#154L, valueSet#155, first#156, valueSet#157, first#158, valueSet#159, first#160, valueSet#161, first#162, valueSet#163, first#164L, valueSet#165]
+Arguments: [kunci_unik#69 ASC NULLS FIRST], false, 0
+
+(12) SortAggregate
+Input [33]: [kunci_unik#69, first#134L, valueSet#135, first#136, valueSet#137, first#138, valueSet#139, first#140, valueSet#141, first#142, valueSet#143, first#144, valueSet#145, first#146, valueSet#147, first#148, valueSet#149, first#150, valueSet#151, first#152, valueSet#153, first#154L, valueSet#155, first#156, valueSet#157, first#158, valueSet#159, first#160, valueSet#161, first#162, valueSet#163, first#164L, valueSet#165]
+Keys [1]: [kunci_unik#69]
+Functions [16]: [first(id#49L, false), first(type#50, false), first(wiki#51, false), first(server_name#52, false), first(title#53, false), first(namespace#54, false), first(user#55, false), first(anon#56, false), first(bot#65, false), first(minor#58, false), first(timestamp#59L, false), first(length#60, false), first(comment#61, false), first(meta_id#62, false), first(waktu_edit#64, false), first(delta_byte#66L, false)]
+Aggregate Attributes [16]: [first(id#49L)()#70L, first(type#50)()#72, first(wiki#51)()#74, first(server_name#52)()#76, first(title#53)()#78, first(namespace#54)()#80, first(user#55)()#82, first(anon#56)()#84, first(bot#65)()#86, first(minor#58)()#88, first(timestamp#59L)()#90L, first(length#60)()#92, first(comment#61)()#94, first(meta_id#62)()#96, first(waktu_edit#64)()#98, first(delta_byte#66L)()#100L]
+Results [17]: [first(id#49L)()#70L AS id#71L, first(type#50)()#72 AS type#73, first(wiki#51)()#74 AS wiki#75, first(server_name#52)()#76 AS server_name#77, first(title#53)()#78 AS title#79, first(namespace#54)()#80 AS namespace#81, first(user#55)()#82 AS user#83, first(anon#56)()#84 AS anon#85, first(bot#65)()#86 AS bot#87, first(minor#58)()#88 AS minor#89, first(timestamp#59L)()#90L AS timestamp#91L, first(length#60)()#92 AS length#93, first(comment#61)()#94 AS comment#95, first(meta_id#62)()#96 AS meta_id#97, first(waktu_edit#64)()#98 AS waktu_edit#99, first(delta_byte#66L)()#100L AS delta_byte#101L, kunci_unik#69]
+
+(13) ResultQueryStage
+Output [17]: [id#71L, type#73, wiki#75, server_name#77, title#79, namespace#81, user#83, anon#85, bot#87, minor#89, timestamp#91L, length#93, comment#95, meta_id#97, waktu_edit#99, delta_byte#101L, kunci_unik#69]
+Arguments: 1
+
+(14) Filter
+Input [7]: [key#39, value#40, topic#41, partition#42, offset#43L, timestamp#44, timestampType#45]
+Condition : (CASE WHEN isnull(from_json(StructField(wiki,StringType,true), cast(value#40 as string), Some(Asia/Jakarta), false).wiki) THEN isnull(cast(value#40 as string)) ELSE true END AND atleastnnonnulls(4, from_json(StructField(wiki,StringType,true), cast(value#40 as string), Some(Asia/Jakarta), false).wiki, from_json(StructField(type,StringType,true), cast(value#40 as string), Some(Asia/Jakarta), false).type, from_json(StructField(title,StringType,true), cast(value#40 as string), Some(Asia/Jakarta), false).title, from_json(StructField(timestamp,LongType,true), cast(value#40 as string), Some(Asia/Jakarta), false).timestamp))
+
+(15) Project
+Output [1]: [from_json(StructField(id,LongType,true), StructField(type,StringType,true), StructField(wiki,StringType,true), StructField(server_name,StringType,true), StructField(title,StringType,true), StructField(namespace,IntegerType,true), StructField(user,StringType,true), StructField(anon,BooleanType,true), StructField(bot,BooleanType,true), StructField(minor,BooleanType,true), StructField(timestamp,LongType,true), StructField(length,StructType(StructField(old,LongType,true),StructField(new,LongType,true)),true), StructField(comment,StringType,true), StructField(meta_id,StringType,true), cast(value#40 as string), Some(Asia/Jakarta), false) AS e#47]
+Input [7]: [key#39, value#40, topic#41, partition#42, offset#43L, timestamp#44, timestampType#45]
+
+(16) Project
+Output [17]: [e#47.id AS id#49L, e#47.type AS type#50, e#47.wiki AS wiki#51, e#47.server_name AS server_name#52, e#47.title AS title#53, e#47.namespace AS namespace#54, e#47.user AS user#55, e#47.anon AS anon#56, coalesce(e#47.bot, false) AS bot#65, e#47.minor AS minor#58, e#47.timestamp AS timestamp#59L, e#47.length AS length#60, e#47.comment AS comment#61, e#47.meta_id AS meta_id#62, timestamp_seconds(e#47.timestamp) AS waktu_edit#64, (e#47.length.new - coalesce(e#47.length.old, 0)) AS delta_byte#66L, concat_ws(:, e#47.wiki, coalesce(cast(e#47.id as string), concat(uuid:, e#47.meta_id))) AS kunci_unik#69]
+Input [1]: [e#47]
+
+(17) Sort
+Input [17]: [id#49L, type#50, wiki#51, server_name#52, title#53, namespace#54, user#55, anon#56, bot#65, minor#58, timestamp#59L, length#60, comment#61, meta_id#62, waktu_edit#64, delta_byte#66L, kunci_unik#69]
+Arguments: [kunci_unik#69 ASC NULLS FIRST], false, 0
+
+(18) SortAggregate
+Input [17]: [id#49L, type#50, wiki#51, server_name#52, title#53, namespace#54, user#55, anon#56, bot#65, minor#58, timestamp#59L, length#60, comment#61, meta_id#62, waktu_edit#64, delta_byte#66L, kunci_unik#69]
+Keys [1]: [kunci_unik#69]
+Functions [16]: [partial_first(id#49L, false), partial_first(type#50, false), partial_first(wiki#51, false), partial_first(server_name#52, false), partial_first(title#53, false), partial_first(namespace#54, false), partial_first(user#55, false), partial_first(anon#56, false), partial_first(bot#65, false), partial_first(minor#58, false), partial_first(timestamp#59L, false), partial_first(length#60, false), partial_first(comment#61, false), partial_first(meta_id#62, false), partial_first(waktu_edit#64, false), partial_first(delta_byte#66L, false)]
+Aggregate Attributes [32]: [first#102L, valueSet#103, first#104, valueSet#105, first#106, valueSet#107, first#108, valueSet#109, first#110, valueSet#111, first#112, valueSet#113, first#114, valueSet#115, first#116, valueSet#117, first#118, valueSet#119, first#120, valueSet#121, first#122L, valueSet#123, first#124, valueSet#125, first#126, valueSet#127, first#128, valueSet#129, first#130, valueSet#131, first#132L, valueSet#133]
+Results [33]: [kunci_unik#69, first#134L, valueSet#135, first#136, valueSet#137, first#138, valueSet#139, first#140, valueSet#141, first#142, valueSet#143, first#144, valueSet#145, first#146, valueSet#147, first#148, valueSet#149, first#150, valueSet#151, first#152, valueSet#153, first#154L, valueSet#155, first#156, valueSet#157, first#158, valueSet#159, first#160, valueSet#161, first#162, valueSet#163, first#164L, valueSet#165]
+
+(19) Exchange
+Input [33]: [kunci_unik#69, first#134L, valueSet#135, first#136, valueSet#137, first#138, valueSet#139, first#140, valueSet#141, first#142, valueSet#143, first#144, valueSet#145, first#146, valueSet#147, first#148, valueSet#149, first#150, valueSet#151, first#152, valueSet#153, first#154L, valueSet#155, first#156, valueSet#157, first#158, valueSet#159, first#160, valueSet#161, first#162, valueSet#163, first#164L, valueSet#165]
+Arguments: hashpartitioning(kunci_unik#69, 8), ENSURE_REQUIREMENTS, [plan_id=44]
+
+(20) Sort
+Input [33]: [kunci_unik#69, first#134L, valueSet#135, first#136, valueSet#137, first#138, valueSet#139, first#140, valueSet#141, first#142, valueSet#143, first#144, valueSet#145, first#146, valueSet#147, first#148, valueSet#149, first#150, valueSet#151, first#152, valueSet#153, first#154L, valueSet#155, first#156, valueSet#157, first#158, valueSet#159, first#160, valueSet#161, first#162, valueSet#163, first#164L, valueSet#165]
+Arguments: [kunci_unik#69 ASC NULLS FIRST], false, 0
+
+(21) SortAggregate
+Input [33]: [kunci_unik#69, first#134L, valueSet#135, first#136, valueSet#137, first#138, valueSet#139, first#140, valueSet#141, first#142, valueSet#143, first#144, valueSet#145, first#146, valueSet#147, first#148, valueSet#149, first#150, valueSet#151, first#152, valueSet#153, first#154L, valueSet#155, first#156, valueSet#157, first#158, valueSet#159, first#160, valueSet#161, first#162, valueSet#163, first#164L, valueSet#165]
+Keys [1]: [kunci_unik#69]
+Functions [16]: [first(id#49L, false), first(type#50, false), first(wiki#51, false), first(server_name#52, false), first(title#53, false), first(namespace#54, false), first(user#55, false), first(anon#56, false), first(bot#65, false), first(minor#58, false), first(timestamp#59L, false), first(length#60, false), first(comment#61, false), first(meta_id#62, false), first(waktu_edit#64, false), first(delta_byte#66L, false)]
+Aggregate Attributes [16]: [first(id#49L)()#70L, first(type#50)()#72, first(wiki#51)()#74, first(server_name#52)()#76, first(title#53)()#78, first(namespace#54)()#80, first(user#55)()#82, first(anon#56)()#84, first(bot#65)()#86, first(minor#58)()#88, first(timestamp#59L)()#90L, first(length#60)()#92, first(comment#61)()#94, first(meta_id#62)()#96, first(waktu_edit#64)()#98, first(delta_byte#66L)()#100L]
+Results [17]: [first(id#49L)()#70L AS id#71L, first(type#50)()#72 AS type#73, first(wiki#51)()#74 AS wiki#75, first(server_name#52)()#76 AS server_name#77, first(title#53)()#78 AS title#79, first(namespace#54)()#80 AS namespace#81, first(user#55)()#82 AS user#83, first(anon#56)()#84 AS anon#85, first(bot#65)()#86 AS bot#87, first(minor#58)()#88 AS minor#89, first(timestamp#59L)()#90L AS timestamp#91L, first(length#60)()#92 AS length#93, first(comment#61)()#94 AS comment#95, first(meta_id#62)()#96 AS meta_id#97, first(waktu_edit#64)()#98 AS waktu_edit#99, first(delta_byte#66L)()#100L AS delta_byte#101L, kunci_unik#69]
+
+(22) AdaptiveSparkPlan
+Output [17]: [id#71L, type#73, wiki#75, server_name#77, title#79, namespace#81, user#83, anon#85, bot#87, minor#89, timestamp#91L, length#93, comment#95, meta_id#97, waktu_edit#99, delta_byte#101L, kunci_unik#69]
+Arguments: isFinalPlan=true
+
+(23) Filter
+Input [3]: [bot#65, type#50, wiki#51]
+Condition : (isnotnull(type#50) AND (type#50 = edit))
+
+(24) Project
+Output [2]: [wiki#51, bot#65]
+Input [3]: [bot#65, type#50, wiki#51]
+
+(25) HashAggregate
+Input [2]: [wiki#51, bot#65]
+Keys [1]: [wiki#51]
+Functions [2]: [partial_count(1), partial_sum(CASE WHEN bot#65 THEN 1 ELSE 0 END)]
+Aggregate Attributes [2]: [count#7120L, sum#7121L]
+Results [3]: [wiki#51, count#7122L, sum#7123L]
+
+(26) Exchange
+Input [3]: [wiki#51, count#7122L, sum#7123L]
+Arguments: hashpartitioning(wiki#51, 8), ENSURE_REQUIREMENTS, [plan_id=2499]
+
+(27) HashAggregate
+Input [3]: [wiki#51, count#7122L, sum#7123L]
+Keys [1]: [wiki#51]
+Functions [2]: [count(1), sum(CASE WHEN bot#65 THEN 1 ELSE 0 END)]
+Aggregate Attributes [2]: [count(1)#6861L, sum(CASE WHEN bot#65 THEN 1 ELSE 0 END)#6862L]
+Results [4]: [wiki#51, count(1)#6861L AS jml_edit#6858L, sum(CASE WHEN bot#65 THEN 1 ELSE 0 END)#6862L AS edit_oleh_bot#6859L, round(((100.0 * cast(sum(CASE WHEN bot#65 THEN 1 ELSE 0 END)#6862L as decimal(20,0))) / cast(count(1)#6861L as decimal(20,0))), 2) AS persen_bot#6860]
+
+(28) Exchange
+Input [4]: [wiki#51, jml_edit#6858L, edit_oleh_bot#6859L, persen_bot#6860]
+Arguments: rangepartitioning(jml_edit#6858L DESC NULLS LAST, 8), ENSURE_REQUIREMENTS, [plan_id=2502]
+
+(29) Sort
+Input [4]: [wiki#51, jml_edit#6858L, edit_oleh_bot#6859L, persen_bot#6860]
+Arguments: [jml_edit#6858L DESC NULLS LAST], true, 0
+
+(30) AdaptiveSparkPlan
+Output [4]: [wiki#51, jml_edit#6858L, edit_oleh_bot#6859L, persen_bot#6860]
+Arguments: isFinalPlan=false
+
+
+
+Ringkasan operator (pohon plan, dibaca dari bawah ke atas):
+== Physical Plan ==
+AdaptiveSparkPlan (30)
++- Sort (29)
+   +- Exchange (28)
+      +- HashAggregate (27)
+         +- Exchange (26)
+            +- HashAggregate (25)
+               +- Project (24)
+                  +- Filter (23)
+                     +- InMemoryTableScan (1)
+                           +- InMemoryRelation (2)
+                                 +- AdaptiveSparkPlan (22)
+                                    +- == Final Plan ==
+                                       ResultQueryStage (13)
+                                       +- SortAggregate (12)
+                                          +- * Sort (11)
+                                             +- ShuffleQueryStage (10), Statistics(sizeInBytes=1447.2 MiB, rowCount=2.69E+6)
+                                                +- Exchange (9)
+                                                   +- SortAggregate (8)
+                                                      +- * Sort (7)
+                                                         +- * Project (6)
+                                                            +- Project (5)
+                                                               +- Filter (4)
+                                                                  +- * Scan KafkaRelation(strategy=Subscribe[MENJANGAN-wiki-mentah], start=EarliestOffsetRangeLimit, end=LatestOffsetRangeLimit)  (3)
+                                    +- == Initial Plan ==
+                                       SortAggregate (21)
+                                       +- Sort (20)
+                                          +- Exchange (19)
+                                             +- SortAggregate (18)
+                                                +- Sort (17)
+                                                   +- Project (16)
+                                                      +- Project (15)
+                                                         +- Filter (14)
+                                                            +- Scan KafkaRelation(strategy=Subscribe[MENJANGAN-wiki-mentah], start=EarliestOffsetRangeLimit, end=LatestOffsetRangeLimit)  (3)
+  (9) Exchange: Arguments: hashpartitioning(kunci_unik#69, 8), ENSURE_REQUIREMENTS, [plan_id=92]
+  (19) Exchange: Arguments: hashpartitioning(kunci_unik#69, 8), ENSURE_REQUIREMENTS, [plan_id=44]
+  (25) HashAggregate: Keys [1]: [wiki#51] | Functions [2]: [partial_count(1), partial_sum(CASE WHEN bot#65 THEN 1 ELSE 0 END)]
+  (26) Exchange: Arguments: hashpartitioning(wiki#51, 8), ENSURE_REQUIREMENTS, [plan_id=2499]
+  (27) HashAggregate: Keys [1]: [wiki#51] | Functions [2]: [count(1), sum(CASE WHEN bot#65 THEN 1 ELSE 0 END)]
+  (28) Exchange: Arguments: rangepartitioning(jml_edit#6858L DESC NULLS LAST, 8), ENSURE_REQUIREMENTS, [plan_id=2502]

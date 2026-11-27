@@ -1,0 +1,74 @@
+== Physical Plan ==
+AdaptiveSparkPlan (9)
++- Sort (8)
+   +- Exchange (7)
+      +- HashAggregate (6)
+         +- Exchange (5)
+            +- HashAggregate (4)
+               +- Project (3)
+                  +- Filter (2)
+                     +- Scan json  (1)
+
+
+(1) Scan json 
+Output [3]: [type#67, wiki#68, bot#74]
+Batched: false
+Location: InMemoryFileIndex [file:/C:/Users/Public/uts_bigdata/MENJANGAN/snapshot/wiki_snapshot_65affd.jsonl]
+PushedFilters: [IsNotNull(type), EqualTo(type,edit)]
+ReadSchema: struct<type:string,wiki:string,bot:boolean>
+
+(2) Filter
+Input [3]: [type#67, wiki#68, bot#74]
+Condition : (isnotnull(type#67) AND (type#67 = edit))
+
+(3) Project
+Output [2]: [wiki#68, coalesce(bot#74, false) AS bot#2525]
+Input [3]: [type#67, wiki#68, bot#74]
+
+(4) HashAggregate
+Input [2]: [wiki#68, bot#2525]
+Keys [1]: [wiki#68]
+Functions [2]: [partial_count(1), partial_sum(CASE WHEN bot#2525 THEN 1 ELSE 0 END)]
+Aggregate Attributes [2]: [count#2537L, sum#2538L]
+Results [3]: [wiki#68, count#2539L, sum#2540L]
+
+(5) Exchange
+Input [3]: [wiki#68, count#2539L, sum#2540L]
+Arguments: hashpartitioning(wiki#68, 8), ENSURE_REQUIREMENTS, [plan_id=3171]
+
+(6) HashAggregate
+Input [3]: [wiki#68, count#2539L, sum#2540L]
+Keys [1]: [wiki#68]
+Functions [2]: [count(1), sum(CASE WHEN bot#2525 THEN 1 ELSE 0 END)]
+Aggregate Attributes [2]: [count(1)#2533L, sum(CASE WHEN bot#2525 THEN 1 ELSE 0 END)#2534L]
+Results [4]: [wiki#68, count(1)#2533L AS jml_edit#2530L, sum(CASE WHEN bot#2525 THEN 1 ELSE 0 END)#2534L AS edit_oleh_bot#2531L, round(((100.0 * cast(sum(CASE WHEN bot#2525 THEN 1 ELSE 0 END)#2534L as decimal(20,0))) / cast(count(1)#2533L as decimal(20,0))), 2) AS persen_bot#2532]
+
+(7) Exchange
+Input [4]: [wiki#68, jml_edit#2530L, edit_oleh_bot#2531L, persen_bot#2532]
+Arguments: rangepartitioning(jml_edit#2530L DESC NULLS LAST, 8), ENSURE_REQUIREMENTS, [plan_id=3174]
+
+(8) Sort
+Input [4]: [wiki#68, jml_edit#2530L, edit_oleh_bot#2531L, persen_bot#2532]
+Arguments: [jml_edit#2530L DESC NULLS LAST], true, 0
+
+(9) AdaptiveSparkPlan
+Output [4]: [wiki#68, jml_edit#2530L, edit_oleh_bot#2531L, persen_bot#2532]
+Arguments: isFinalPlan=false
+
+
+
+Ringkasan operator (pohon plan, dibaca dari bawah ke atas):
+== Physical Plan ==
+AdaptiveSparkPlan (9)
++- Sort (8)
+   +- Exchange (7)
+      +- HashAggregate (6)
+         +- Exchange (5)
+            +- HashAggregate (4)
+               +- Project (3)
+                  +- Filter (2)
+                     +- Scan json  (1)
+  (4) HashAggregate: Keys [1]: [wiki#68] | Functions [2]: [partial_count(1), partial_sum(CASE WHEN bot#2525 THEN 1 ELSE 0 END)]
+  (5) Exchange: Arguments: hashpartitioning(wiki#68, 8), ENSURE_REQUIREMENTS, [plan_id=3171]
+  (6) HashAggregate: Keys [1]: [wiki#68] | Functions [2]: [count(1), sum(CASE WHEN bot#2525 THEN 1 ELSE 0 END)]
+  (7) Exchange: Arguments: rangepartitioning(jml_edit#2530L DESC NULLS LAST, 8), ENSURE_REQUIREMENTS, [plan_id=3174]

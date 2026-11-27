@@ -1,0 +1,11 @@
+Baris dibaca            : 2,283,709 (termasuk 3 baris uji rusak)
+Valid (dict)            : 2,283,706
+Gagal parse JSON        : 2   <- accumulator
+Field wajib kosong      : 1   <- accumulator
+Event unik (wiki+id)    : 2,283,706  -> duplikat dibuang 0
+
+Jumlah partisi RDD      : 17 (snapshot) -> hasil urai 17
+Elemen per partisi glom : [142336, 142336, 143360, 142336, 143360, 142336, 143360, 142336, 142336, 143360, 142336, 143360, 142336, 143360, 142336, 142522, 0]  (partisi terakhir = 3 baris uji rusak dari union, sehingga 0 elemen valid)
+min/maks/rata-rata      : 0 / 143,360 / 134,336
+
+Contoh 1 elemen hasil parsing: {'id': None, 'type': 'log', 'wiki': 'wikidatawiki', 'server_name': 'www.wikidata.org', 'title': 'Q131361236', 'namespace': 0, 'user': 'Miluethi', 'anon': False, 'bot': False, 'minor': None, 'timestamp': 1795207851, 'length': {'old': None, 'new': None}, 'comment': '', 'meta_id': '5cc83d00-b3fc-40ee-80cc-cfb590ec67a0'}

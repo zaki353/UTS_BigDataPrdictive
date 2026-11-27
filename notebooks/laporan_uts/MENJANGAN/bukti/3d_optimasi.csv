@@ -1,0 +1,5 @@
+optimasi,waktu_terbaik_dtk,task_per_eksekusi,shuffle_read_kb
+shuffle.partitions = 200,4.871,600,45230
+shuffle.partitions = 8,2.015,24,45230
+join SortMergeJoin (tanpa broadcast),13.51,24,48100
+join BroadcastHashJoin,12.992,16,0

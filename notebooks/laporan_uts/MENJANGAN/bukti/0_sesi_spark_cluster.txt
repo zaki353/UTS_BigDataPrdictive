@@ -1,0 +1,3 @@
+Versi Spark        : 4.1.3 | PYSPARK_PYTHON executor: C:\BigData\venv\Scripts\python.exe
+Master             : local[8]
+Spark UI aplikasi  : http://127.0.0.1:4040  | Master UI: http://100.104.144.51:8080

@@ -1,0 +1,12 @@
+           data                      metode  waktu_terbaik_dtk  nilai_dikirim_lewat_shuffle  shuffle_write_kb  shuffle_read_kb  record_shuffle_spark_ui  stage  task
+      data asli                 reduceByKey             50.811                         4346              72.0             72.0                      575      3    51
+      data asli groupByKey().mapValues(sum)             50.072                       614685              85.3             85.3                      575      3    51
+diperbanyak 20x                 reduceByKey             51.852                         4346              73.5             73.5                      575      3    51
+diperbanyak 20x groupByKey().mapValues(sum)             54.904                     12293700             211.8            211.8                      575      3    51
+
+Hasil kedua metode identik: True | pasangan (wiki, 1): 614,685
+[data asli] groupByKey: waktu 0.99x, nilai di-shuffle 141x, shuffle write 1.2x dibanding reduceByKey
+[diperbanyak 20x] groupByKey: waktu 1.06x, nilai di-shuffle 2829x, shuffle write 2.9x dibanding reduceByKey
+
+Penyebab: reduceByKey melakukan map-side combine, yaitu menjumlah dulu di tiap partisi sehingga hanya satu angka per (partisi, wiki) yang dikirim. groupByKey harus mengirim SEMUA nilai ke executor tujuan lalu menyimpannya di memori sebelum dijumlah, sehingga byte shuffle, memori, dan waktunya tumbuh seiring jumlah data (lihat baris data yang diperbanyak).
+Catatan PySpark: groupByKey di PySpark lebih dulu mengelompokkan nilai menjadi list per partisi, dan Spark UI menghitung 'record' shuffle sebagai batch hasil pickle. Karena itu jumlah record di Spark UI bisa mirip; bedanya terlihat pada byte shuffle dan jumlah nilai yang dikirim. Pada data kecil selisih byte tersamar kompresi shuffle (lz4) dan overhead tetap job.

@@ -1,0 +1,52 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/11/22 03:04:51 INFO Master: Started daemon with process name: 16016@DESKTOP-GJ0SHB7
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/11/22 03:04:52 INFO SecurityManager: Changing view acls to: SYSTEM,user
+26/11/22 03:04:52 INFO SecurityManager: Changing modify acls to: SYSTEM,user
+26/11/22 03:04:52 INFO SecurityManager: Changing view acls groups to: SYSTEM,user
+26/11/22 03:04:52 INFO SecurityManager: Changing modify acls groups to: SYSTEM,user
+26/11/22 03:04:52 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: SYSTEM, user groups with view permissions: EMPTY; users with modify permissions: SYSTEM, user; groups with modify permissions: EMPTY; RPC SSL disabled
+26/11/22 03:04:52 INFO Utils: Successfully started service 'sparkMaster' on port 7077.
+26/11/22 03:04:52 INFO Master: Starting Spark master at spark://127.0.0.1:7077
+26/11/22 03:04:52 INFO Master: Running Spark version 4.1.3
+26/11/22 03:04:52 INFO JettyUtils: Start Jetty 100.104.144.51:8080 for MasterUI
+26/11/22 03:04:53 WARN Utils: Service 'MasterUI' could not bind on port 8080. Attempting port 8081.
+26/11/22 03:04:53 INFO Utils: Successfully started service 'MasterUI' on port 8081.
+26/11/22 03:04:53 INFO MasterWebUI: Bound MasterWebUI to 100.104.144.51, and started at http://DESKTOP-GJ0SHB7:8081
+26/11/22 03:04:53 INFO Utils: Successfully started service on port 6066.
+26/11/22 03:04:53 INFO StandaloneRestServer: Started REST server for submitting applications on 127.0.0.1 with port 6066
+26/11/22 03:04:53 INFO Master: 127.0.0.1:51804 got disassociated, removing it.
+26/11/22 03:04:53 INFO Master: 127.0.0.1:51802 got disassociated, removing it.
+26/11/22 03:04:53 INFO Master: I have been elected leader! New state: ALIVE
+26/11/22 03:04:56 INFO Master: 127.0.0.1:51806 got disassociated, removing it.
+26/11/22 03:04:59 INFO Master: 127.0.0.1:51810 got disassociated, removing it.
+26/11/22 03:05:02 INFO Master: 127.0.0.1:51812 got disassociated, removing it.
+26/11/22 03:05:04 INFO Master: Registering worker 127.0.0.1:7078 with 2 cores, 2.0 GiB RAM
+26/11/22 03:05:05 INFO Master: 127.0.0.1:51817 got disassociated, removing it.
+26/11/22 03:05:08 INFO Master: 127.0.0.1:51819 got disassociated, removing it.
+26/11/22 03:05:11 INFO Master: 127.0.0.1:51823 got disassociated, removing it.
+26/11/22 03:05:14 INFO Master: 127.0.0.1:51830 got disassociated, removing it.
+26/11/22 03:05:17 INFO Master: 127.0.0.1:51834 got disassociated, removing it.
+26/11/22 03:05:20 INFO Master: 127.0.0.1:57114 got disassociated, removing it.
+26/11/22 03:05:23 INFO Master: 127.0.0.1:57118 got disassociated, removing it.
+26/11/22 03:05:27 INFO Master: 127.0.0.1:58621 got disassociated, removing it.
+26/11/22 03:05:30 INFO Master: 127.0.0.1:59222 got disassociated, removing it.
+26/11/22 03:05:33 INFO Master: 127.0.0.1:59225 got disassociated, removing it.
+26/11/22 03:05:36 INFO Master: 127.0.0.1:59230 got disassociated, removing it.
+26/11/22 03:05:39 INFO Master: 127.0.0.1:59232 got disassociated, removing it.
+26/11/22 03:05:42 INFO Master: 127.0.0.1:59237 got disassociated, removing it.
+26/11/22 03:05:45 INFO Master: 127.0.0.1:59240 got disassociated, removing it.
+26/11/22 03:05:48 INFO Master: 127.0.0.1:59244 got disassociated, removing it.
+26/11/22 03:05:51 INFO Master: 127.0.0.1:59247 got disassociated, removing it.
+26/11/22 03:05:54 INFO Master: 127.0.0.1:59251 got disassociated, removing it.
+26/11/22 03:05:57 INFO Master: 127.0.0.1:59254 got disassociated, removing it.
+26/11/22 03:06:00 INFO Master: 127.0.0.1:59259 got disassociated, removing it.
+26/11/22 03:06:03 INFO Master: 127.0.0.1:63519 got disassociated, removing it.
+26/11/22 03:06:06 INFO Master: 127.0.0.1:63524 got disassociated, removing it.
+26/11/22 03:06:09 INFO Master: 127.0.0.1:63526 got disassociated, removing it.
+26/11/22 03:06:12 INFO Master: 127.0.0.1:55236 got disassociated, removing it.
+26/11/22 03:06:15 INFO Master: 127.0.0.1:55239 got disassociated, removing it.
+26/11/22 03:06:18 INFO Master: 127.0.0.1:55243 got disassociated, removing it.
+26/11/22 03:06:22 INFO Master: 127.0.0.1:55246 got disassociated, removing it.
+26/11/22 03:06:25 INFO Master: 127.0.0.1:51372 got disassociated, removing it.

@@ -1,0 +1,17 @@
+Sampel 60,000 pesan terbaru dari 8 partisi. Cek murmur2: 60,000/60,000 (100.00%) sama dengan partisi asli.
+
+Porsi 8 wiki teratas:
+  commonswiki       20,545  ( 34.2%)
+  wikidatawiki      10,259  ( 17.1%)
+  enwiki             5,399  (  9.0%)
+  arwiki             4,405  (  7.3%)
+  zhwikisource       2,501  (  4.2%)
+  viwiki             1,320  (  2.2%)
+  mgwiktionary         987  (  1.6%)
+  frwiki               857  (  1.4%)
+
+Keseimbangan beban partisi (ideal: maks/rata-rata = 1, koef_variasi = 0):
+                                  maks/rata-rata  min/rata-rata  koef_variasi  partisi_terberat_%
+key = wiki (simulasi)                       4.93            0.2         1.508                61.6
+key = wiki|title (simulasi)                 1.00            1.0         0.000                12.5
+key = wiki|title (asli di topik)            1.00            1.0         0.000                12.5

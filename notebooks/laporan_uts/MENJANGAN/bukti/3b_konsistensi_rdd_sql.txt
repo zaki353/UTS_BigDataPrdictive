@@ -1,0 +1,14 @@
+Seluruh wiki: 243/243 sama | wiki berbeda: []
+
+10 wiki teratas RDD (2b-i) vs SQL (3b-ii):
+        wiki  rdd_2b_i  edit_manusia  sama
+wikidatawiki     39600         39600  True
+      enwiki      8333          8333  True
+ commonswiki      6840          6840  True
+      frwiki      1778          1778  True
+      dewiki      1718          1718  True
+      eswiki       912           912  True
+      itwiki       902           902  True
+      ruwiki       803           803  True
+      trwiki       555           555  True
+      plwiki       531           531  True

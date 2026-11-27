@@ -1,0 +1,8 @@
+Versi Spark        : 4.1.3
+Master             : local[8]
+Spark UI aplikasi  : http://127.0.0.1:4040
+✅ Mode: LOKAL (Single Machine). Melewati pengecekan executor cluster.
+Executor aktif     : 1
+   - executor local di 127.0.0.1              core=8 memori=0 MB
+Sebaran task uji   : {'DESKTOP-GJ0SHB7': 32}
+defaultParallelism : 8

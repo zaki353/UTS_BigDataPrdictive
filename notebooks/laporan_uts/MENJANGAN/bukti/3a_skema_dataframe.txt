@@ -1,0 +1,34 @@
+
+✅ Baris valid: 2,692,630 | rusak: 0 | unik: 2,692,630
+Temporary view 'log_suntingan' berhasil terdaftar.
+root
+ |-- id: long (nullable = true)
+ |-- type: string (nullable = true)
+ |-- wiki: string (nullable = true)
+ |-- server_name: string (nullable = true)
+ |-- title: string (nullable = true)
+ |-- namespace: integer (nullable = true)
+ |-- user: string (nullable = true)
+ |-- anon: boolean (nullable = true)
+ |-- bot: boolean (nullable = false)
+ |-- minor: boolean (nullable = true)
+ |-- timestamp: long (nullable = true)
+ |-- length: struct (nullable = true)
+ |    |-- old: long (nullable = true)
+ |    |-- new: long (nullable = true)
+ |-- comment: string (nullable = true)
+ |-- meta_id: string (nullable = true)
+ |-- waktu_edit: timestamp (nullable = true)
+ |-- delta_byte: long (nullable = true)
+ |-- kunci_unik: string (nullable = false)
+
++------------+----+----------------------------------------+-----------------------+-----+----------+-------------------+-------------+----------+
+|        wiki|type|                                   title|                   user|  bot| timestamp|         waktu_edit|       length|delta_byte|
++------------+----+----------------------------------------+-----------------------+-----+----------+-------------------+-------------+----------+
+|abstractwiki|edit|                     User:Deuteranopizza|         Deuteranopizza|false|1795210566|2026-11-21 04:36:06|   {632, 635}|         3|
+|abstractwiki| new|                              Q111129562|             Jsamwrites|false|1795297293|2026-11-22 04:41:33|{NULL, 13302}|     13302|
+|abstractwiki|edit|                               Q21527875|             Jsamwrites|false|1795349583|2026-11-22 19:13:03|{1720, 15766}|     14046|
+|abstractwiki|edit|                               Q15645384|Ornithorynque liminaire|false|1795369749|2026-11-23 00:49:09| {6538, 2305}|     -4233|
+|      abwiki| new|Акатегориа:Урыстәылатәи атом агәыцә и...|            Fraxinus.cs|false|1795292426|2026-11-22 03:20:26|  {NULL, 533}|       533|
++------------+----+----------------------------------------+-----------------------+-----+----------+-------------------+-------------+----------+
+only showing top 5 rows

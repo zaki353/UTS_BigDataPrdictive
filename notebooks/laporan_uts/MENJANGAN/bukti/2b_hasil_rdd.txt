@@ -1,0 +1,43 @@
+(i) 10 wiki dengan edit manusia terbanyak (type=edit, bot=false):
+        wiki  edit_manusia
+wikidatawiki        337962
+      enwiki         83269
+ commonswiki         64721
+      frwiki         13260
+      dewiki         11249
+      eswiki          7928
+      jawiki          7352
+      ruwiki          6823
+      trwiki          5932
+      itwiki          5732
+
+(ii) 10 halaman idwiki paling banyak disunting:
+                                                                judul  jumlah_suntingan
+                                            Pengguna:YTTA12/bak pasir                30
+                                            Pengguna:LiškovBot/Switch                23
+                                                         Chengdu J-10                19
+                                           Kapal patroli kelas Attack                17
+Wikipedia:Laporan basis data/Artikel paling banyak disunting hari ini                17
+               Daftar penghargaan dan nominasi yang diterima oleh BTS                16
+                                                     Jon Firman Pandu                16
+                                                          VisionQuest                14
+                                                 Bibisara Assaubayeva                13
+                          Daftar bandar udara tujuan Garuda Indonesia                11
+
+(iii) 15 kata terbanyak di comment suntingan idwiki (stopword dibuang):
+        kata  frekuensi
+     altered        578
+       iabot        578
+     needing        578
+notification        578
+      review        578
+     sources        578
+    kategori        183
+         bot        162
+     halaman        139
+     membuat        131
+      berisi        111
+     summary         90
+        name         84
+    pengguna         79
+      defcon         69

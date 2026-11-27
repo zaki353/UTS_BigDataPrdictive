@@ -1,0 +1,10 @@
+
+$ <KAFKA_HOME>\bin\windows\kafka-topics.bat --bootstrap-server 100.104.144.51:9092 --describe --topic MENJANGAN-wiki-mentah
+
+$ <KAFKA_HOME>\bin\windows\kafka-get-offsets.bat --bootstrap-server 100.104.144.51:9092 --topic MENJANGAN-wiki-mentah
+
+$ <KAFKA_HOME>\bin\windows\kafka-run-class.bat kafka.tools.GetOffsetShell --bootstrap-server 100.104.144.51:9092 --topic MENJANGAN-wiki-mentah --time -1
+
+$ <KAFKA_HOME>\bin\windows\kafka-console-consumer.bat --bootstrap-server 100.104.144.51:9092 --topic MENJANGAN-wiki-mentah --from-beginning --max-messages 3 --property print.key=true --property print.partition=true --property print.offset=true
+
+FOLDER_KAFKA belum diisi: jalankan perintah di atas pada terminal PC Master lalu ambil tangkapan layar.

@@ -1,0 +1,14 @@
+Topik MENJANGAN-wiki-mentah | 8 partisi | jumlah pesan = 2,261,427
+Laju terukur dari offset (60 dtk): 11.55 pesan/dtk
+Laju rata-rata sejak penyalur mulai (11.0 menit): 31.53 pesan/dtk
+ partisi  offset_awal (low)  offset_akhir (high)  jumlah_pesan  bertambah_60dtk  laju_pesan_per_dtk
+       0                  0               330257        330257               93                1.55
+       1                  0               277382        277382               62                1.03
+       2                  0               279342        279342               89                1.48
+       3                  0               281331        281331               85                1.42
+       4                  0               273322        273322               67                1.12
+       5                  0               270626        270626              118                1.97
+       6                  0               265125        265125               92                1.53
+       7                  0               284042        284042               87                1.45
+
+Statistik penyalur: {'berjalan': True, 'menit': 11.02, 'koneksi': 1, 'diproduksi': 20866, 'terkirim': 20856, 'laju_rata': 31.53}

@@ -1,0 +1,5 @@
+data,metode,waktu_terbaik_dtk,nilai_dikirim_lewat_shuffle,shuffle_write_kb,shuffle_read_kb,record_shuffle_spark_ui,stage,task,semua_percobaan
+data asli,reduceByKey,50.811,4346,72.0,72.0,575,3,51,"[50.811, 58.017, 51.337]"
+data asli,groupByKey().mapValues(sum),50.072,614685,85.3,85.3,575,3,51,"[53.872, 51.775, 50.072]"
+diperbanyak 20x,reduceByKey,51.852,4346,73.5,73.5,575,3,51,"[51.852, 55.284, 53.622]"
+diperbanyak 20x,groupByKey().mapValues(sum),54.904,12293700,211.8,211.8,575,3,51,"[64.028, 55.27, 54.904]"

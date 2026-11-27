@@ -1,0 +1,23 @@
+Stream mulai melihat data pada jendela 2026-11-23 04:01:00; 67,037 baris jendela sebelum itu dikecualikan.
+Jendela yang dibandingkan (awal_jendela > 2026-11-23 04:01:00 dan akhir_jendela <= watermark 2026-11-23 04:15:28): 742
+Total edit di jendela itu - streaming: 13,304 | batch ulang: 13,727
+Jendela berbeda: 47 | baris dibuang watermark (sejak restart): 1
+
+⚠️ Selisih terdeteksi (10 baris pertama):
+       awal_jendela       akhir_jendela        wiki  n_edit_batch  n_edit
+2026-11-23 04:02:00 2026-11-23 04:03:00      arwiki         111.0    65.0
+2026-11-23 04:02:00 2026-11-23 04:03:00      azwiki           1.0     NaN
+2026-11-23 04:02:00 2026-11-23 04:03:00      bewiki           1.0     NaN
+2026-11-23 04:02:00 2026-11-23 04:03:00      cawiki           2.0     1.0
+2026-11-23 04:02:00 2026-11-23 04:03:00      cewiki          30.0    17.0
+2026-11-23 04:02:00 2026-11-23 04:03:00     ckbwiki           3.0     2.0
+2026-11-23 04:02:00 2026-11-23 04:03:00 commonswiki         387.0   261.0
+2026-11-23 04:02:00 2026-11-23 04:03:00      cswiki           3.0     2.0
+2026-11-23 04:02:00 2026-11-23 04:03:00      cywiki           7.0     6.0
+2026-11-23 04:02:00 2026-11-23 04:03:00      dewiki          23.0    13.0
+
+============================================================
+⚠️ KESIMPULAN: Ada 47 jendela dengan selisih. Ini bisa berasal dari:
+   - Baris yang datang setelah watermark (dibuang oleh stream)
+   - Batas jendela yang berbeda antara batch dan stream
+   - Perbedaan rounding timestamp

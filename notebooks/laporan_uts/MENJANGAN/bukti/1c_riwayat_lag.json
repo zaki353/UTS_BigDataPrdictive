@@ -1,0 +1,134 @@
+[
+  {
+    "fase": "A_jalan",
+    "detik": 0,
+    "total_lag": 2261942,
+    "log_end": 2261942
+  },
+  {
+    "fase": "A_jalan",
+    "detik": 11,
+    "total_lag": 547882,
+    "log_end": 2262382
+  },
+  {
+    "fase": "A_jalan",
+    "detik": 21,
+    "total_lag": 32,
+    "log_end": 2263146
+  },
+  {
+    "fase": "A_jalan",
+    "detik": 31,
+    "total_lag": 0,
+    "log_end": 2263656
+  },
+  {
+    "fase": "A_jalan",
+    "detik": 41,
+    "total_lag": 46,
+    "log_end": 2265134
+  },
+  {
+    "fase": "A_jalan",
+    "detik": 51,
+    "total_lag": 57,
+    "log_end": 2265824
+  },
+  {
+    "fase": "A_jalan",
+    "detik": 60,
+    "total_lag": 0,
+    "log_end": 2266140
+  },
+  {
+    "fase": "B_berhenti",
+    "detik": 0,
+    "total_lag": 24,
+    "log_end": 2266164
+  },
+  {
+    "fase": "B_berhenti",
+    "detik": 15,
+    "total_lag": 208,
+    "log_end": 2266348
+  },
+  {
+    "fase": "B_berhenti",
+    "detik": 30,
+    "total_lag": 313,
+    "log_end": 2266453
+  },
+  {
+    "fase": "B_berhenti",
+    "detik": 45,
+    "total_lag": 411,
+    "log_end": 2266551
+  },
+  {
+    "fase": "B_berhenti",
+    "detik": 60,
+    "total_lag": 538,
+    "log_end": 2266678
+  },
+  {
+    "fase": "B_berhenti",
+    "detik": 76,
+    "total_lag": 851,
+    "log_end": 2266991
+  },
+  {
+    "fase": "B_berhenti",
+    "detik": 91,
+    "total_lag": 1132,
+    "log_end": 2267272
+  },
+  {
+    "fase": "B_berhenti",
+    "detik": 106,
+    "total_lag": 1350,
+    "log_end": 2267490
+  },
+  {
+    "fase": "B_berhenti",
+    "detik": 120,
+    "total_lag": 1610,
+    "log_end": 2267750
+  },
+  {
+    "fase": "C_lanjut",
+    "detik": 0,
+    "total_lag": 1715,
+    "log_end": 2267855
+  },
+  {
+    "fase": "C_lanjut",
+    "detik": 3,
+    "total_lag": 33,
+    "log_end": 2267910
+  },
+  {
+    "fase": "C_lanjut",
+    "detik": 6,
+    "total_lag": 0,
+    "log_end": 2267965
+  },
+  {
+    "fase": "C_lanjut",
+    "detik": 9,
+    "total_lag": 22,
+    "log_end": 2267987
+  },
+  {
+    "fase": "C_lanjut",
+    "detik": 13,
+    "total_lag": 0,
+    "log_end": 2268009
+  },
+  {
+    "fase": "C_lanjut",
+    "detik": 16,
+    "total_lag": 27,
+    "log_end": 2268067
+  }
+]
